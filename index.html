@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CARS — Auto Service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Подключаем скомпилированный из SCSS файл стилей -->
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <!-- <header> задаёт вводную часть страницы: логотип, основную навигацию и переключатель языка -->
+    <header>
+      <div>
+        <a href="#">
+          <img src="./images/logo.svg" alt="CARS" />
+        </a>
+      </div>
+
+      <!-- <nav> выделяет основной блок навигационных ссылок по странице -->
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#intro">Main</a></li>
+          <li><a href="#services">Our services</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contacts">Contacts</a></li>
+        </ul>
+      </nav>
+
+      <!-- Интерактивный переключатель языка (не основная навигация) -->
+      <div id="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" data-lang="ru" aria-pressed="false">Ru</button>
+        <button type="button" data-lang="en" class="is-active" aria-pressed="true">En</button>
+      </div>
+    </header>
+
+    <!-- <main> содержит уникальное основное содержимое страницы (один раз на странице) -->
+    <main>
+      <!-- <section> выделяет смысловой раздел первого экрана (hero) -->
+      <section id="intro">
+        <div>
+          <h1 id="hero-title">KEEPING YOU ON THE ROAD WITH SERVICE YOU CAN TRUST</h1>
+          <button type="button" id="hero-btn">Show more</button>
+        </div>
+
+        <!-- <aside> содержит побочный, но связанный с автосервисом блок: контакты, запись и адрес -->
+        <aside aria-label="Quick contact and appointment info">
+          <article>
+            <h2>CALL US NOW 222-222-222</h2>
+            <p>Feel free to call us</p>
+          </article>
+          <article>
+            <h2>GET FREE APPOITMET</h2>
+            <!-- <mark> выделяет акцентное предложение -->
+            <p><mark>Free Diagnosis</mark> &amp; Brake Checks</p>
+          </article>
+          <article>
+            <h2>FIND US ON MAP</h2>
+            <p>New York, 1286 Ruumu Nanor</p>
+          </article>
+        </aside>
+      </section>
+
+      <!-- <section> объединяет тематический раздел услуг -->
+      <section id="services">
+        <h2 id="services-title">Our services</h2>
+        <a href="#contacts" id="services-link">View all services</a>
+
+        <div>
+          <!-- <article> — самостоятельная карточка услуги; <figure> + <figcaption> связывают фото и подпись -->
+          <article data-service="diagnostic" tabindex="0">
+            <figure>
+              <picture>
+                <img src="./images/diagnostic.png" alt="Car diagnostic" loading="lazy" />
+              </picture>
+              <figcaption>diagnostic</figcaption>
+            </figure>
+          </article>
+
+          <article data-service="tires" tabindex="0">
+            <figure>
+              <picture>
+                <img src="./images/tires.png" alt="Tires and wheels service" loading="lazy" />
+              </picture>
+              <figcaption>tires &amp; wheels</figcaption>
+            </figure>
+          </article>
+
+          <article data-service="engines" tabindex="0">
+            <figure>
+              <picture>
+                <img src="./images/engine.png" alt="Engine repair service" loading="lazy" />
+              </picture>
+              <figcaption>Engines</figcaption>
+            </figure>
+          </article>
+        </div>
+
+        <!-- Интерактивная панель подробностей по выбранной услуге (элемент интерактива № 2) -->
+        <div id="service-details" aria-live="polite">
+          <p id="service-details-text">
+            Click or press Enter on any service card above to view details and estimated time.
+          </p>
+        </div>
+      </section>
+
+      <!-- <section> выделяет смысловой раздел «О нас» -->
+      <section id="about">
+        <div>
+          <div>
+            <h2 id="about-title">
+              WE UNDERSTAND HOW IMPORTANT IT IS TO FIND THE RIGHT AUTO SERVICE
+            </h2>
+            <p id="about-text">
+              Car repairs and maintenance can be expensive and no one wants to
+              have pay to repair damage caused by shoddy repair service. When
+              you bring your car into our auto shop, you won’t have to worry
+              because our staff is comprised of ASE certified technicians who
+              are committed to making sure you have a safe dependable car.
+            </p>
+            <a href="#contacts" id="about-link">More about us</a>
+          </div>
+
+          <!-- <figure> группирует фото автосервиса и подпись <figcaption> -->
+          <figure>
+            <picture>
+              <source media="(max-width: 576px)" srcset="./images/service-mobile.png" />
+              <source srcset="./images/service.png 1x, ./images/service@2x.png 2x" />
+              <img src="./images/service.png" alt="Auto repair service bay" loading="lazy" />
+            </picture>
+            <figcaption>ASE certified technicians at work</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- <section> описывает смысловой раздел этапов работы -->
+      <section id="process">
+        <h2>FAST &amp; EASY</h2>
+        <p id="process-subtitle">our work process</p>
+
+        <div>
+          <article>
+            <h3>1. Request your quote</h3>
+            <p>We will be there when you most need us</p>
+          </article>
+          <article>
+            <h3>02. BRING YOUR VEHICLE</h3>
+            <p>We are car guys at heart</p>
+          </article>
+          <article>
+            <h3>03. GET IT REPAIRED</h3>
+            <p>High quality, low cost car servicing</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- <section> выделяет раздел контактной формы -->
+      <section id="contacts">
+        <div>
+          <h2 id="contacts-title">Contact us</h2>
+          <form id="contact-form" action="#" novalidate>
+            <div>
+              <div>
+                <label for="first-name">Name</label>
+                <input id="first-name" name="firstName" type="text" required />
+              </div>
+              <div>
+                <label for="last-name">Last name</label>
+                <input id="last-name" name="lastName" type="text" required />
+              </div>
+            </div>
+
+            <div>
+              <div>
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required />
+              </div>
+              <div>
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" required />
+              </div>
+            </div>
+
+            <div>
+              <div>
+                <label for="message">Message</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" id="submit-btn">Send</button>
+            <!-- Сообщение о статусе отправки формы (элемент интерактива № 3) -->
+            <p id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <!-- <footer> — нижний колонтитул с копирайтом и соцсетями -->
+    <footer>
+      <div>
+        <div>
+          <p>
+            <!-- <time> задаёт машиночитаемую дату -->
+            © <time datetime="2021">2021</time> Auto theme by Frontend Tricks
+          </p>
+          <div>
+            <a href="#">
+              <img src="./images/linkedin.svg" alt="LinkedIn" />
+            </a>
+            <a href="#">
+              <img src="./images/facebook.svg" alt="Facebook" />
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+              <img src="./images/instagram.svg" alt="Instagram" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // 1. Интерактив: переключение языка Ru / En
+      const translations = {
+        en: {
+          heroTitle: "KEEPING YOU ON THE ROAD WITH SERVICE YOU CAN TRUST",
+          heroBtn: "Show more",
+          servicesTitle: "Our services",
+          servicesLink: "View all services",
+          aboutTitle: "WE UNDERSTAND HOW IMPORTANT IT IS TO FIND THE RIGHT AUTO SERVICE",
+          aboutLink: "More about us",
+          processSubtitle: "our work process",
+          contactsTitle: "Contact us",
+          submitBtn: "Send"
+        },
+        ru: {
+          heroTitle: "ДЕРЖИМ ВАС НА ДОРОГЕ С СЕРВИСОМ, КОТОРОМУ МОЖНО ДОВЕРЯТЬ",
+          heroBtn: "Подробнее",
+          servicesTitle: "Наши услуги",
+          servicesLink: "Все услуги",
+          aboutTitle: "МЫ ПОНИМАЕМ, КАК ВАЖНО НАЙТИ ПРАВИЛЬНЫЙ АВТОСЕРВИС",
+          aboutLink: "Подробнее о нас",
+          processSubtitle: "как мы работаем",
+          contactsTitle: "Связаться с нами",
+          submitBtn: "Отправить"
+        }
+      };
+
+      const langButtons = document.querySelectorAll("#lang-switch button");
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.dataset.lang;
+          const dict = translations[lang];
+          if (!dict) return;
+
+          langButtons.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+
+          document.getElementById("hero-title").textContent = dict.heroTitle;
+          document.getElementById("hero-btn").textContent = dict.heroBtn;
+          document.getElementById("services-title").textContent = dict.servicesTitle;
+          document.getElementById("services-link").textContent = dict.servicesLink;
+          document.getElementById("about-title").textContent = dict.aboutTitle;
+          document.getElementById("about-link").textContent = dict.aboutLink;
+          document.getElementById("process-subtitle").textContent = dict.processSubtitle;
+          document.getElementById("contacts-title").textContent = dict.contactsTitle;
+          document.getElementById("submit-btn").textContent = dict.submitBtn;
+        });
+      });
+
+      // 2. Интерактив: плавный переход по кнопке Show more + выбор карточки услуги
+      const serviceDescriptions = {
+        diagnostic:
+          "Computer & mechanical diagnostic: full scan of engine, sensors, battery, and suspension (~45 min).",
+        tires:
+          "Tires & wheels: seasonal tire change, wheel balancing, rim repair, and pressure check (~60 min).",
+        engines:
+          "Engines: oil & filter service, timing belt/chain check, diagnostics, and repair (from 2 hours)."
+      };
+
+      const detailsBox = document.getElementById("service-details");
+      const detailsText = document.getElementById("service-details-text");
+      const serviceCards = document.querySelectorAll("#services article[data-service]");
+
+      function selectService(card) {
+        serviceCards.forEach((c) => c.classList.remove("is-selected"));
+        card.classList.add("is-selected");
+        const key = card.dataset.service;
+        detailsText.textContent = serviceDescriptions[key] || "";
+        detailsBox.classList.add("is-open");
+      }
+
+      serviceCards.forEach((card) => {
+        card.addEventListener("click", () => selectService(card));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectService(card);
+          }
+        });
+      });
+
+      document.getElementById("hero-btn").addEventListener("click", () => {
+        const servicesSection = document.getElementById("services");
+        servicesSection.scrollIntoView({ behavior: "smooth" });
+        if (serviceCards[0]) {
+          selectService(serviceCards[0]);
+        }
+      });
+
+      // 3. Интерактив: проверка и отправка контактной формы
+      const contactForm = document.getElementById("contact-form");
+      const formStatus = document.getElementById("form-status");
+
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById("first-name").value.trim();
+        const emailVal = document.getElementById("email").value.trim();
+
+        if (!nameVal || !emailVal || !emailVal.includes("@")) {
+          formStatus.textContent = "Please enter your Name and a valid Email address.";
+          formStatus.className = "is-error";
+          return;
+        }
+
+        formStatus.textContent = `Thanks, ${nameVal}! Your request has been received.`;
+        formStatus.className = "is-success";
+        contactForm.reset();
+      });
+    </script>
+  </body>
+</html>
